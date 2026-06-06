@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Keuangan - Letris Media Creative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111827; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+        .page-transition { transition: all 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+
+    <nav class="bg-gray-800 border-b border-gray-700 py-4 px-6 md:px-12 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('dashboard')">
+            <img src="logo-lmc.png" alt="Logo LMC" class="w-10 h-10 object-contain rounded-lg shadow-lg">
+            <div>
+                <h1 class="font-bold text-lg leading-tight text-white">Letris Media Creative</h1>
+                <p class="text-xs text-gray-400">Financial System v2.0</p>
+            </div>
+        </div>
+        <div class="flex space-x-4 text-sm font-medium">
+            <span class="bg-gray-700 px-3 py-1 rounded-full text-gray-300 flex items-center gap-2">
+                <i class="fa-regular fa-calendar text-blue-400"></i> Mei - Juni 2026
+            </span>
+        </div>
+    </nav>
+
+    <div id="page-dashboard" class="page-transition p-6 md:p-12 max-w-7xl mx-auto space-y-8 block">
+        
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+            <div>
+                <h2 class="text-3xl font-bold tracking-tight text-white">Ringkasan Keuangan Event</h2>
+                <p class="text-gray-400 mt-1">Sistem manajemen finansial internal operasional produksi LMC.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 relative overflow-hidden shadow-md">
+                <div class="absolute right-0 top-0 opacity-10 text-6xl mt-4 mr-4 text-green-500"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                <p class="text-sm text-gray-400 font-medium mb-1">Total Pemasukan</p>
+                <h3 class="text-3xl font-bold text-white">Rp 10.900.000</h3>
+                <p class="text-xs text-green-400 mt-2 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Akumulasi 5 Event</p>
+            </div>
+            <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 relative overflow-hidden shadow-md">
+                <div class="absolute right-0 top-0 opacity-10 text-6xl mt-4 mr-4 text-red-500"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                <p class="text-sm text-gray-400 font-medium mb-1">Total Pengeluaran</p>
+                <h3 class="text-3xl font-bold text-white">Rp 10.295.000</h3>
+                <p class="text-xs text-red-400 mt-2 flex items-center gap-1"><i class="fa-solid fa-tags"></i> Honor, Sewa Alat, & Transport</p>
+            </div>
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-800 rounded-2xl p-6 relative overflow-hidden shadow-lg">
+                <div class="absolute right-0 top-0 opacity-20 text-6xl mt-4 mr-4 text-white"><i class="fa-solid fa-vault"></i></div>
+                <p class="text-sm text-blue-200 font-medium mb-1">Sisa Saldo Kas LMC</p>
+                <h3 class="text-3xl font-bold text-white">Rp 605.000</h3>
+                <p class="text-xs text-blue-100 mt-2 flex items-center gap-1"><i class="fa-solid fa-wallet"></i> Siap dialokasikan</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl overflow-hidden shadow-md">
+            <div class="px-6 py-5 border-b border-gray-700 bg-gray-800/50 flex justify-between items-center">
+                <h3 class="font-semibold text-lg text-white"><i class="fa-solid fa-list-check mr-2 text-blue-500"></i>Daftar Proyek & Event</h3>
+                <span class="text-xs text-gray-400">Klik "Lihat Detail" untuk rincian kru & kas</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm whitespace-nowrap">
+                    <thead class="bg-gray-900/60 text-gray-400 uppercase text-xs tracking-wider">
+                        <tr>
+                            <th class="px-6 py-4 font-semibold">Tanggal</th>
+                            <th class="px-6 py-4 font-semibold">Nama Event / Proyek</th>
+                            <th class="px-6 py-4 font-semibold">Pemasukan</th>
+                            <th class="px-6 py-4 font-semibold">Pengeluaran</th>
+                            <th class="px-6 py-4 font-semibold">Saldo</th>
+                            <th class="px-6 py-4 font-semibold">Status</th>
+                            <th class="px-6 py-4 font-semibold text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700 text-gray-200">
+                        <tr class="hover:bg-gray-750 transition-colors">
+                            <td class="px-6 py-4">09 Mei 2026</td>
+                            <td class="px-6 py-4 whitespace-normal min-w-[280px] font-medium text-blue-400">Live Streaming Gala Dinner All Letris di Candi Prambanan</td>
+                            <td class="px-6 py-4">Rp 1.800.000</td>
+                            <td class="px-6 py-4">Rp 1.800.000</td>
+                            <td class="px-6 py-4 text-gray-500">Rp 0</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-green-500/10 text-green-400 rounded-md text-xs font-semibold border border-green-500/20">DONE</span></td>
+                            <td class="px-6 py-4 text-center">
+                                <button onclick="viewEventDetails(1)" class="px-4 py-1.5 bg-gray-700 hover:bg-blue-600 text-white font-medium rounded-lg text-xs transition-colors flex items-center gap-1 mx-auto">
+                                    <i class="fa-solid fa-eye"></i> Lihat Detail
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-750 transition-colors">
+                            <td class="px-6 py-4">16 Mei 2026</td>
+                            <td class="px-6 py-4 whitespace-normal min-w-[280px] font-medium text-blue-400">Live Cam Wisuda Letris 2 di Universitas Terbuka</td>
+                            <td class="px-6 py-4">Rp 1.500.000</td>
+                            <td class="px-6 py-4">Rp 1.500.000</td>
+                            <td class="px-6 py-4 text-gray-500">Rp 0</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-green-500/10 text-green-400 rounded-md text-xs font-semibold border border-green-500/20">DONE</span></td>
+                            <td class="px-6 py-4 text-center">
+                                <button onclick="viewEventDetails(2)" class="px-4 py-1.5 bg-gray-700 hover:bg-blue-600 text-white font-medium rounded-lg text-xs transition-colors flex items-center gap-1 mx-auto">
+                                    <i class="fa-solid fa-eye"></i> Lihat Detail
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-750 transition-colors">
+                            <td class="px-6 py-4">31 Mei 2026</td>
+                            <td class="px-6 py-4 whitespace-normal min-w-[280px] font-medium text-blue-400">Live Streaming Pentas Seni SDIT Al-Azkar di Gedung Auditorium UNPAM</td>
+                            <td class="px-6 py-4">Rp 2.950.000</td>
+                            <td class="px-6 py-4">Rp 2.590.000</td>
+                            <td class="px-6 py-4 text-emerald-400 font-semibold">Rp 360.000</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-yellow-500/10 text-yellow-400 rounded-md text-xs font-semibold border border-yellow-500/20">ONGOING</span></td>
+                            <td class="px-6 py-4 text-center">
+                                <button onclick="viewEventDetails(3)" class="px-4 py-1.5 bg-gray-700 hover:bg-blue-600 text-white font-medium rounded-lg text-xs transition-colors flex items-center gap-1 mx-auto">
+                                    <i class="fa-solid fa-eye"></i> Lihat Detail
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-750 transition-colors">
+                            <td class="px-6 py-4">02 Juni 2026</td>
+                            <td class="px-6 py-4 whitespace-normal min-w-[280px] font-medium text-blue-400">Live Streaming Wisuda Letris Kesehatan 2 di BRIN</td>
+                            <td class="px-6 py-4">Rp 1.650.000</td>
+                            <td class="px-6 py-4">Rp 1.650.000</td>
+                            <td class="px-6 py-4 text-gray-500">Rp 0</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-green-500/10 text-green-400 rounded-md text-xs font-semibold border border-green-500/20">DONE</span></td>
+                            <td class="px-6 py-4 text-center">
+                                <button onclick="viewEventDetails(4)" class="px-4 py-1.5 bg-gray-700 hover:bg-blue-600 text-white font-medium rounded-lg text-xs transition-colors flex items-center gap-1 mx-auto">
+                                    <i class="fa-solid fa-eye"></i> Lihat Detail
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-750 transition-colors">
+                            <td class="px-6 py-4">06 Juni 2026</td>
+                            <td class="px-6 py-4 whitespace-normal min-w-[280px] font-medium text-blue-400">Live Streaming Wisuda SDIT Permata Madani</td>
+                            <td class="px-6 py-4">Rp 3.000.000</td>
+                            <td class="px-6 py-4">Rp 2.755.000</td>
+                            <td class="px-6 py-4 text-emerald-400 font-semibold">Rp 245.000</td>
+                            <td class="px-6 py-4"><span class="px-2 py-1 bg-yellow-500/10 text-yellow-400 rounded-md text-xs font-semibold border border-yellow-500/20">ONGOING</span></td>
+                            <td class="px-6 py-4 text-center">
+                                <button onclick="viewEventDetails(5)" class="px-4 py-1.5 bg-gray-700 hover:bg-blue-600 text-white font-medium rounded-lg text-xs transition-colors flex items-center gap-1 mx-auto">
+                                    <i class="fa-solid fa-eye"></i> Lihat Detail
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="page-detail" class="page-transition p-6 md:p-12 max-w-7xl mx-auto space-y-6 hidden">
+        
+        <div>
+            <button onclick="showPage('dashboard')" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-sm font-medium rounded-xl border border-gray-700 transition-colors inline-flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left text-blue-400"></i> Kembali ke Dashboard
+            </button>
+        </div>
+
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-700 pb-4">
+                <div>
+                    <span id="detail-event-date" class="text-xs font-semibold tracking-wider text-blue-400 uppercase bg-blue-500/10 px-2.5 py-1 rounded-md">Tanggal Event</span>
+                    <h2 id="detail-event-title" class="text-2xl font-bold text-white mt-2 leading-snug">Nama Event Loading...</h2>
+                </div>
+                <div>
+                    <span id="detail-event-status" class="px-3 py-1 text-sm font-bold rounded-lg border">STATUS</span>
+                </div>
+            </div>
+
+            <div id="detail-special-note" class="hidden bg-blue-900/20 border border-blue-500/30 text-blue-300 text-xs px-4 py-2.5 rounded-xl items-center gap-2">
+                <i class="fa-solid fa-circle-info text-blue-400"></i> <span id="note-text"></span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                <div class="bg-gray-900/40 p-4 rounded-xl border border-gray-700">
+                    <p class="text-xs text-gray-400 font-medium">Pemasukan Event</p>
+                    <p id="subtotal-pemasukan" class="text-xl font-bold text-white mt-0.5">Rp 0</p>
+                </div>
+                <div class="bg-gray-900/40 p-4 rounded-xl border border-gray-700">
+                    <p class="text-xs text-gray-400 font-medium">Total Pengeluaran Proyek</p>
+                    <p id="subtotal-pengeluaran" class="text-xl font-bold text-white mt-0.5">Rp 0</p>
+                </div>
+                <div class="bg-gray-900/40 p-4 rounded-xl border border-gray-700">
+                    <p class="text-xs text-gray-400 font-medium">Saldo Tersisa Ke Kas</p>
+                    <p id="subtotal-saldo" class="text-xl font-bold mt-0.5">Rp 0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 border border-gray-700 rounded-2xl overflow-hidden shadow-sm">
+            <div class="px-6 py-4 border-b border-gray-700 bg-gray-800/50">
+                <h3 class="font-semibold text-base text-white"><i class="fa-solid fa-receipt mr-2 text-blue-500"></i>Alokasi Honor Kru & Biaya Operasional</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm whitespace-nowrap">
+                    <thead class="bg-gray-900/50 text-gray-400 uppercase text-xs tracking-wider">
+                        <tr>
+                            <th class="px-6 py-3.5 font-medium">No.</th>
+                            <th class="px-6 py-3.5 font-medium">Kategori / Peran</th>
+                            <th class="px-6 py-3.5 font-medium">Nama Personel / Item Keterangan</th>
+                            <th class="px-6 py-3.5 font-medium">Nominal Pengeluaran</th>
+                            <th class="px-6 py-3.5 font-medium">Metode & Status Bayar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="detail-breakdown-rows" class="divide-y divide-gray-700 text-gray-200">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="pt-12 pb-6 text-center text-xs text-gray-500 max-w-7xl mx-auto border-t border-gray-800 mt-12">
+        <p>&copy; 2026 Letris Media Creative (LMC). Laporan Keuangan Internal.</p>
+    </footer>
+
+    <script>
+        // Data Mentah Terstruktur dari Excel LMC 2026
+        const lmcDatabase = {
+            1: {
+                title: "Live Streaming Gala Dinner All Letris di Candi Prambanan",
+                date: "09 Mei 2026",
+                pemasukan: 1800000,
+                pengeluaran: 1800000,
+                saldo: 0,
+                status: "DONE",
+                note: "",
+                items: [
+                    { kategori: "VJ", detail: "NURDIN", nominal: 600000, bayar: "TF (DN TOUR)" },
+                    { kategori: "CAMPERS", detail: "ZAHRA", nominal: 600000, bayar: "TF (DN TOUR)" },
+                    { kategori: "CAMPERS", detail: "BAGAS", nominal: 600000, bayar: "TF (SEKOLAH)" }
+                ]
+            },
+            2: {
+                title: "Live Cam Wisuda Letris 2 di Universitas Terbuka",
+                date: "16 Mei 2026",
+                pemasukan: 1500000,
+                pengeluaran: 1500000,
+                saldo: 0,
+                status: "DONE",
+                note: "",
+                items: [
+                    { kategori: "CD", detail: "BASTIAN", nominal: 500000, bayar: "CASH" },
+                    { kategori: "VJ", detail: "NURDIN", nominal: 500000, bayar: "CASH" },
+                    { kategori: "DOCUMENTATION", detail: "BAGAS", nominal: 500000, bayar: "CASH" }
+                ]
+            },
+            3: {
+                title: "Live Streaming Pentas Seni SDIT Al-Azkar di Gedung Auditorium Universitas Pamulang",
+                date: "31 Mei 2026",
+                pemasukan: 2950000,
+                pengeluaran: 2590000,
+                saldo: 360000,
+                status: "ONGOING",
+                note: "",
+                items: [
+                    { kategori: "CD", detail: "NURDIN", nominal: 500000, bayar: "CASH" },
+                    { kategori: "DOCUMENTATION", detail: "BAGAS", nominal: 500000, bayar: "CASH" },
+                    { kategori: "CAMPERS", detail: "DAVIN", nominal: 300000, bayar: "CASH" },
+                    { kategori: "CAMPERS", detail: "IRSA", nominal: 300000, bayar: "CASH" },
+                    { kategori: "CAMPERS", detail: "ASKA", nominal: 300000, bayar: "CASH" },
+                    { kategori: "CASHBACK", detail: "IHWANUDIN", nominal: 300000, bayar: "CASH" },
+                    { kategori: "AKOMODASI", detail: "SNACK/KONSUMSI", nominal: 165000, bayar: "CASH" },
+                    { kategori: "ALAT", detail: "DEJAN", nominal: 75000, bayar: "BELUM" },
+                    { kategori: "BROKER", detail: "INTAN", nominal: 150000, bayar: "BELUM" }
+                ]
+            },
+            4: {
+                title: "Live Streaming Wisuda Letris Kesehatan 2 di BRIN",
+                date: "02 Juni 2026",
+                pemasukan: 1650000,
+                pengeluaran: 1650000,
+                saldo: 0,
+                status: "DONE",
+                note: "Rp 150.000,00 Tambahan didapatkan dari hasil Photobooth",
+                items: [
+                    { kategori: "CD", detail: "NURDIN", nominal: 400000, bayar: "CASH" },
+                    { kategori: "DOCUMENTATION", detail: "BAGAS", nominal: 400000, bayar: "TF 4731524291 BCA" },
+                    { kategori: "CAMPERS", detail: "IRSA", nominal: 200000, bayar: "TF 089630714876 GOPAY" },
+                    { kategori: "CAMPERS", detail: "ASKA", nominal: 200000, bayar: "TF 7006801811 BCA" },
+                    { kategori: "CAMPERS", detail: "DAVIN", nominal: 200000, bayar: "TF 70001087837851000 VA GOPAY BCA" },
+                    { kategori: "VJ", detail: "MATTHEW", nominal: 150000, bayar: "CASH" },
+                    { kategori: "TRANSPORT", detail: "MOBIL DAVIN", nominal: 100000, bayar: "TF 70001087837851000 VA GOPAY BCA" }
+                ]
+            },
+            5: {
+                title: "Live Streaming Wisuda SDIT Permata Madani (Permata Madani Islamic School)",
+                date: "06 Juni 2026",
+                pemasukan: 3000000,
+                pengeluaran: 2755000,
+                saldo: 245000,
+                status: "ONGOING",
+                note: "",
+                items: [
+                    { kategori: "SEWA KAMERA", detail: "1 CAM SONY VG30 & 1 HOLLYLAND MARS 400S PRO", nominal: 580000, bayar: "TF" },
+                    { kategori: "CD", detail: "NURDIN", nominal: 500000, bayar: "CASH" },
+                    { kategori: "CAMPERS", detail: "DIO", nominal: 300000, bayar: "TF" },
+                    { kategori: "CAMPERS", detail: "PAQIH", nominal: 300000, bayar: "TF" },
+                    { kategori: "CAMPERS", detail: "OKI", nominal: 300000, bayar: "TF" },
+                    { kategori: "VJ", detail: "IVANA", nominal: 300000, bayar: "TF 1956522820 BNI" },
+                    { kategori: "KRU 2", detail: "BAGAS", nominal: 200000, bayar: "TF" },
+                    { kategori: "ALAT", detail: "DEJAN", nominal: 75000, bayar: "BELUM" },
+                    { kategori: "BROKER", detail: "ADIT", nominal: 200000, bayar: "KOPI" }
+                ]
+            }
+        };
+
+        // Helper Format Rupiah
+        function formatIDR(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        // Navigation Controller (Page Switcher)
+        function showPage(pageName) {
+            const dashboard = document.getElementById('page-dashboard');
+            const detailPage = document.getElementById('page-detail');
+
+            if (pageName === 'dashboard') {
+                detailPage.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageName === 'detail') {
+                dashboard.classList.add('hidden');
+                detailPage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Engine render data detail ke halaman 2
+        function viewEventDetails(eventId) {
+            const event = lmcDatabase[eventId];
+            if (!event) return;
+
+            // 1. Ubah Judul & Meta Data Atas
+            document.getElementById('detail-event-title').innerText = event.title;
+            document.getElementById('detail-event-date').innerHTML = `<i class="fa-regular fa-calendar mr-1"></i> Pelaksanaan: ${event.date}`;
+            
+            // 2. Terapkan Badge Status
+            const statusBadge = document.getElementById('detail-event-status');
+            statusBadge.innerText = event.status;
+            if(event.status === 'DONE') {
+                statusBadge.className = "px-3 py-1 text-xs font-bold rounded-lg bg-green-500/10 text-green-400 border-green-500/20";
+            } else {
+                statusBadge.className = "px-3 py-1 text-xs font-bold rounded-lg bg-yellow-500/10 text-yellow-400 border-yellow-500/20";
+            }
+
+            // 3. Kelola Catatan Khusus (Jika Ada)
+            const noteContainer = document.getElementById('detail-special-note');
+            if(event.note !== "") {
+                noteContainer.classList.remove('hidden');
+                noteContainer.classList.add('flex');
+                document.getElementById('note-text').innerText = event.note;
+            } else {
+                noteContainer.classList.add('hidden');
+                noteContainer.classList.remove('flex');
+            }
+
+            // 4. Update Angka Keuangan Ringkas Per Event
+            document.getElementById('subtotal-pemasukan').innerText = formatIDR(event.pemasukan);
+            document.getElementById('subtotal-pengeluaran').innerText = formatIDR(event.pengeluaran);
+            
+            const saldoBox = document.getElementById('subtotal-saldo');
+            saldoBox.innerText = formatIDR(event.saldo);
+            if(event.saldo > 0) {
+                saldoBox.className = "text-xl font-bold text-emerald-400 mt-0.5";
+            } else {
+                saldoBox.className = "text-xl font-bold text-gray-550 mt-0.5";
+            }
+
+            // 5. Injeksi Rows Tabel Breakdown Pengeluaran Tim
+            const tbody = document.getElementById('detail-breakdown-rows');
+            tbody.innerHTML = ""; // Bersihkan baris lama
+
+            event.items.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-gray-750/50 transition-colors";
+
+                // Atur badge styling untuk kolom status bayar secara dinamis
+                let methodBadgeColor = "bg-gray-700/60 text-gray-300";
+                if(item.bayar.includes("CASH")) {
+                    methodBadgeColor = "bg-sky-500/10 text-sky-400 border border-sky-500/20";
+                } else if(item.bayar.includes("TF")) {
+                    methodBadgeColor = "bg-purple-500/10 text-purple-400 border border-purple-500/20";
+                } else if(item.bayar.includes("BELUM")) {
+                    methodBadgeColor = "bg-red-500/10 text-red-400 border border-red-500/20 font-bold";
+                }
+
+                tr.innerHTML = `
+                    <td class="px-6 py-4 text-gray-400">${index + 1}</td>
+                    <td class="px-6 py-4 font-semibold text-gray-300">${item.kategori}</td>
+                    <td class="px-6 py-4 whitespace-normal max-w-[300px] text-gray-100">${item.detail}</td>
+                    <td class="px-6 py-4 font-medium">${formatIDR(item.nominal)}</td>
+                    <td class="px-6 py-4"><span class="px-2.5 py-1 rounded-md text-xs ${methodBadgeColor}">${item.bayar}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Alihkan pandangan ke halaman detail
+            showPage('detail');
+        }
+    </script>
+</body>
+</html>
